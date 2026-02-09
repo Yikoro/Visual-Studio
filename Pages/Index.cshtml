@@ -1,0 +1,34 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">My Favorite Song!</h1>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/Dx8wLRK5e50?si=CGha47e5QdrFLuHI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <p>
+        <center><button onclick="myani()">dedede</button></center>
+    </p>
+    <div id="anicon">
+        <div id="animation"></div>
+    </div>
+</div>
+<script>
+        function myani() {
+        let id = null;
+        const elem = document.getElementById("animation");
+        let pos = 0;
+        clearInterval(id);
+        id = setInterval(frame, 5);
+        function frame() {
+            if (pos == 350) {
+                clearInterval(id);
+            } else {
+                pos++;
+                elem.style.top = pos + "px";
+                elem.style.left = pos + "px";
+            }
+        }
+    }
+</script>
